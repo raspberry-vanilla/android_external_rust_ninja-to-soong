@@ -171,6 +171,7 @@ impl Project for Mesa3DRpi {
                 r#"
 cc_defaults {{
     name: "{RAW_DEFAULTS}",
+    vendor: true,
     product_variables: {{
         platform_sdk_version: {{
             cflags: ["-DANDROID_API_LEVEL=%d"],
@@ -182,24 +183,6 @@ cc_defaults {{
             .print(ctx)
     }
     fn extend_module(&self, target: &Path, module: SoongModule) -> Result<SoongModule, String> {
-        let soc_specific = |module: SoongModule| -> SoongModule {
-            for lib in [
-                "dri_gbm.so",
-                "libEGL_mesa.so",
-                "libGLESv1_CM_mesa.so",
-                "libGLESv2_mesa.so",
-                "libgallium_dri.so",
-                "libgbm_mesa.so",
-                "libvulkan_broadcom.so",
-            ] {
-                if target.ends_with(lib) {
-                    return module.add_prop("soc_specific", SoongProp::Bool(true));
-                }
-            }
-            module
-        };
-        let module = soc_specific(module);
-
         let relative_install_path = |module: SoongModule| -> SoongModule {
             for lib in [
                 "libEGL_mesa.so",

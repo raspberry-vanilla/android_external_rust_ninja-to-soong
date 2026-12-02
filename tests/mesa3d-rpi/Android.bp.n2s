@@ -56,7 +56,6 @@ cc_library_shared {
         "src/mesa",
         "src/mesa/glapi/es2api",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -138,7 +137,6 @@ cc_library_shared {
         "src/gallium/winsys",
         "src/mesa",
     ],
-    soc_specific: true,
     defaults: ["mesa3d-rpi-defaults"],
 }
 
@@ -2089,7 +2087,6 @@ cc_library_shared {
         "src/mesa",
         "src/mesa/glapi/es1api",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -2126,7 +2123,6 @@ cc_library_shared {
         "src/gbm/main",
         "src/loader",
     ],
-    soc_specific: true,
     export_include_dirs: ["src/gbm/main"],
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -2174,7 +2170,6 @@ cc_library_shared {
         "src/loader",
         "src/mesa",
     ],
-    soc_specific: true,
     defaults: ["mesa3d-rpi-defaults"],
 }
 
@@ -2245,7 +2240,6 @@ cc_library_shared {
         "src/loader",
         "src/mesa",
     ],
-    soc_specific: true,
     relative_install_path: "egl",
     header_libs: ["libnativebase_headers"],
     defaults: ["mesa3d-rpi-defaults"],
@@ -2370,7 +2364,6 @@ cc_library_shared {
         "src/vulkan/util",
         "src/vulkan/wsi",
     ],
-    soc_specific: true,
     relative_install_path: "hw",
     defaults: ["mesa3d-rpi-defaults"],
 }
@@ -3092,6 +3085,7 @@ cc_defaults {
 
 cc_defaults {
     name: "mesa3d-rpi-raw-defaults",
+    vendor: true,
     product_variables: {
         platform_sdk_version: {
             cflags: ["-DANDROID_API_LEVEL=%d"],
