@@ -121,6 +121,7 @@ impl Project for LibcameraRpi {
                 r#"
 cc_defaults {{
     name: "{RAW_DEFAULTS}",
+    vendor: true,
     cflags: ["-include meson_generated/config.h"],
     rtti: true,
 }}
@@ -129,22 +130,6 @@ cc_defaults {{
             .print(ctx)
     }
     fn extend_module(&self, target: &Path, module: SoongModule) -> Result<SoongModule, String> {
-        let soc_specific = |module: SoongModule| -> SoongModule {
-            for lib in [
-                "libcamera.so",
-                "libcamera-hal.so",
-                "libcamera-base.so",
-                "ipa_rpi_pisp.so",
-                "ipa_rpi_vc4.so",
-            ] {
-                if target.ends_with(lib) {
-                    return module.add_prop("soc_specific", SoongProp::Bool(true));
-                }
-            }
-            module
-        };
-        let module = soc_specific(module);
-
         let relative_install_path = |module: SoongModule| -> SoongModule {
             if target.ends_with("ipa_rpi_pisp.so") || target.ends_with("ipa_rpi_vc4.so") {
                 return module.add_prop(
