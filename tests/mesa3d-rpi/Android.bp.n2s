@@ -315,7 +315,10 @@ cc_library_static {
         "-pthread",
         "-std=c++17",
     ],
-    shared_libs: ["libz"],
+    shared_libs: [
+        "liblog",
+        "libz",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",

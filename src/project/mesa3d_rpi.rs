@@ -291,6 +291,9 @@ cc_defaults {{
         }
 
         let mut shared_libs = Vec::new();
+        if target.ends_with("libmesa_util.a") {
+            shared_libs.push("liblog");
+        }
         if target.ends_with("libbroadcom_cle.a") {
             shared_libs.push("libexpat");
         }
