@@ -291,6 +291,15 @@ cc_defaults {{
         }
 
         let mut shared_libs = Vec::new();
+        if target.ends_with("libv3dv-v42.a")
+            || target.ends_with("libv3dv-v71.a")
+            || target.ends_with("libvulkan_instance.a")
+            || target.ends_with("libvulkan_runtime.a")
+            || target.ends_with("libvulkan_util.a")
+            || target.ends_with("libvulkan_wsi.a")
+        {
+            shared_libs.push("libcutils");
+        }
         if target.ends_with("libmesa_util.a") {
             shared_libs.push("liblog");
         }

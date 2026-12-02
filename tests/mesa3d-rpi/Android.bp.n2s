@@ -2385,7 +2385,10 @@ cc_library_static {
         "-DXXH_FORCE_MEMORY_ACCESS=0",
         "-pthread",
     ],
-    shared_libs: ["libsync"],
+    shared_libs: [
+        "libcutils",
+        "libsync",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2434,6 +2437,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2486,6 +2490,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2632,6 +2637,7 @@ cc_library_static {
         "-Wgnu-pointer-arith",
         "-pthread",
     ],
+    shared_libs: ["libcutils"],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -2758,6 +2764,7 @@ cc_library_static {
         "-pthread",
     ],
     shared_libs: [
+        "libcutils",
         "libnativewindow",
         "libsync",
     ],
@@ -2899,6 +2906,7 @@ cc_library_static {
         "-pthread",
     ],
     shared_libs: [
+        "libcutils",
         "libnativewindow",
         "libsync",
     ],
