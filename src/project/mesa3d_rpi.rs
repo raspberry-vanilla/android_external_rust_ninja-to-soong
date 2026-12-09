@@ -300,11 +300,11 @@ cc_defaults {{
         {
             shared_libs.push("libcutils");
         }
-        if target.ends_with("libmesa_util.a") {
-            shared_libs.push("liblog");
-        }
         if target.ends_with("libbroadcom_cle.a") {
             shared_libs.push("libexpat");
+        }
+        if target.ends_with("libmesa_util.a") {
+            shared_libs.push("liblog");
         }
         if target.ends_with("libv3dv-v42.a")
             || target.ends_with("libv3dv-v71.a")
